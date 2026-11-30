@@ -1,33 +1,120 @@
 (function () {
   "use strict";
 
+  /* ---------- 0. Evidence map: every marked claim points to its source ---------- */
+  var AL = "https://github.com/shravanii15/AlignED";
+  var EV = {
+    etl:     { n: 1,  kind: "internal", claim: "3 hours to 20 minutes",
+               text: "NIC internship, 2024. Automated Python/SQL ETL across 5 source databases and 120K+ records. It ran on an internal government system, so there is no public artifact. I can walk through the design in an interview.", links: [] },
+    savings: { n: 2,  kind: "internal", claim: "$31,360 a year",
+               text: "Emeritus College analysis, 2026, on private membership data, so the figures cannot be published. The feedback strip near the top of this page is from college leadership.", links: [["See the project write-up", "#work"]] },
+    gaps:    { n: 3,  kind: "public", claim: "170 significant skill gaps",
+               text: "Two-proportion and Fisher's exact tests with Benjamini-Hochberg correction, across 13 programs and 1,660 postings. A script regenerates every quoted number and fails if one no longer matches.",
+               links: [["Evaluation report", AL + "/blob/main/docs/EVALUATION.md"], ["Live app", "https://aligned-shravanikulkarni.streamlit.app"]] },
+    f1:      { n: 4,  kind: "public", claim: "Keyword 0.311 vs LLM 0.198 F1",
+               text: "50 held-out items labeled before either method ran. Keyword F1 0.311 (95% interval 0.234 to 0.377), LLM 0.198 (0.125 to 0.270). The protocol and frozen code hashes are in the repo.",
+               links: [["Evaluation report", AL + "/blob/main/docs/EVALUATION.md"], ["Held-out protocol", AL + "/tree/main/data/heldout"]] },
+    tests:   { n: 5,  kind: "public", claim: "300+ automated tests",
+               text: "A pytest suite that runs in CI on every push. It collects more than 300 tests (320 as of November 2026).",
+               links: [["Tests folder", AL + "/tree/main/tests"], ["CI runs", AL + "/actions"]] },
+    checks:  { n: 6,  kind: "public", claim: "13 data-contract checks, 40 of 503 tickers",
+               text: "The pipeline runs 13 checks per run. They found 40 of 503 S&P 500 tickers missing from one source's snapshot. On the latest report 2 of the 13 checks fail, because of real issues in the source data.",
+               links: [["Repository", "https://github.com/shravanii15/financial-data-etl-pipeline"]] },
+    aw:      { n: 7,  kind: "public", claim: "$24.9M revenue, 25.2K orders",
+               text: "A Power BI report on Microsoft's AdventureWorks sample dataset (a fictional bike retailer), so these are sample figures, not a real company's.",
+               links: [["Repository", "https://github.com/shravanii15/Adventureworks-powerbi-dashboard"]] },
+    latency: { n: 8,  kind: "internal", claim: "57% faster queries",
+               text: "Median query latency across 15+ production Power BI reports, 4.2s to 1.8s, measured during my NIC internship. Internal system, no public artifact.", links: [] },
+    trends:  { n: 9,  kind: "public", claim: "0 of 67 demand trends survived",
+               text: "9 of 67 skill trends looked significant on a raw p-value. None survived multiple-comparison correction, so the app labels them early hints.",
+               links: [["Evaluation report", AL + "/blob/main/docs/EVALUATION.md"]] },
+    rag:     { n: 10, kind: "internal", claim: "RAG assistant (Jigyasa)",
+               text: "Co-built at NIC with Llama 3, LlamaIndex and Hugging Face embeddings, served through a Django REST API. Internal system, no public artifact.", links: [] },
+    pii:     { n: 11, kind: "internal", claim: "Zero stored PII",
+               text: "A client-side analytics app that works on hashed IDs, so it stores no personal data. Built on private Emeritus College data, so it cannot be shown here.", links: [] },
+    kpis:    { n: 12, kind: "internal", claim: "One KPI view for 3 departments",
+               text: "Conflicting metric logic across 3 NIC departments resolved into one definition set. Internal, described in interviews.", links: [] },
+    risk:    { n: 13, kind: "internal", claim: "Deadline-risk score",
+               text: "Prioritizes caption and transcript requests by time to due date, media length and vendor history. Built at SAILS on private accommodation data, so it cannot be shown.", links: [] },
+    linkage: { n: 14, kind: "public", claim: "Linkage robustness experiment",
+               text: "A controlled experiment on synthetic data: 400 identities, 5 trials per corruption level, two linkage strategies. The results file and the code are in the repository.",
+               links: [["Repository", "https://github.com/shravanii15/Emeritus-membership-analytics"]] }
+  };
+
+  function evBtn(key) {
+    if (!EV[key]) return "";
+    return '<sup class="evs"><button type="button" class="ev" data-ev="' + key + '" aria-label="Show the source for this claim"></button></sup>';
+  }
+  function labelMarkers(root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll(".ev[data-ev]"), function (b) {
+      var e = EV[b.getAttribute("data-ev")];
+      if (!e) return;
+      b.textContent = e.n;
+      b.classList.add(e.kind === "public" ? "ev-pub" : "ev-int");
+    });
+  }
+
+  /* popover */
+  var pop = document.getElementById("evPop");
+  var popFor = null;
+  function closePop() { if (pop) { pop.hidden = true; } if (popFor) { popFor.setAttribute("aria-expanded", "false"); popFor = null; } }
+  function openPop(btn) {
+    var key = btn.getAttribute("data-ev"), e = EV[key];
+    if (!e || !pop) return;
+    if (popFor === btn) { closePop(); return; }
+    closePop();
+    var links = e.links.map(function (l) {
+      var ext = /^https?:/.test(l[1]);
+      return '<a href="' + l[1] + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(l[0]) + (ext ? " &rarr;" : "") + "</a>";
+    }).join("");
+    pop.innerHTML =
+      '<p class="ev-pop-top"><span class="ev-pop-n">' + e.n + '</span><span class="ev-badge ' + (e.kind === "public" ? "pub" : "int") + '">' +
+      (e.kind === "public" ? "Public: you can check it" : "Internal: private system") + "</span></p>" +
+      "<p class=\"ev-pop-claim\">" + esc(e.claim) + "</p><p class=\"ev-pop-text\">" + esc(e.text) + "</p>" +
+      (links ? '<p class="ev-pop-links">' + links + "</p>" : "");
+    pop.hidden = false;
+    var r = btn.getBoundingClientRect(), pw = Math.min(340, window.innerWidth - 24);
+    pop.style.width = pw + "px";
+    var left = Math.max(12, Math.min(window.scrollX + r.left - 8, window.scrollX + window.innerWidth - pw - 12));
+    pop.style.left = left + "px";
+    pop.style.top = (window.scrollY + r.bottom + 8) + "px";
+    btn.setAttribute("aria-expanded", "true");
+    popFor = btn;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".ev") : null;
+    if (b) { e.preventDefault(); openPop(b); return; }
+    if (pop && !pop.hidden && !(pop.contains(e.target))) closePop();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePop(); });
+
   /* ---------- 1. Role lens ("View as") ---------- */
   var LENSES = {
     all: null, // default: keep the HTML as written
     data: {
       pitch: "I turn messy data into analysis people can trust, and I report where it stops being trustworthy.",
       proof: [
-        ["170 gaps", "Skill gaps tested with z-tests, Fisher's exact test and FDR control (AlignED)"],
-        ["57% faster", "Median Power BI query latency, 4.2s to 1.8s, across 15+ reports (NIC)"],
-        ["0 of 67", "Demand trends that survived multiple-comparison correction, reported as such (AlignED)"]
+        ["170 gaps", "Skill gaps tested with z-tests, Fisher's exact test and FDR control (AlignED)", "gaps"],
+        ["57% faster", "Median Power BI query latency, 4.2s to 1.8s, across 15+ reports (NIC)", "latency"],
+        ["0 of 67", "Demand trends that survived multiple-comparison correction, reported as such (AlignED)", "trends"]
       ],
       start: [["AlignED statistical design", "#work"], ["Financial data pipeline", "#projects"], ["AdventureWorks report", "#projects"]]
     },
     fde: {
       pitch: "I scope ambiguous asks with the people who will use the result, then build and ship the system.",
       proof: [
-        ["RAG + API", "Co-built Jigyasa: Llama 3, LlamaIndex, served through a Django REST API (NIC)"],
-        ["Zero PII", "Client-side analytics app for non-technical staff, running on hashed IDs (ASU)"],
-        ["3 departments", "Conflicting KPI logic resolved into one definition set (NIC)"]
+        ["RAG + API", "Co-built Jigyasa: Llama 3, LlamaIndex, served through a Django REST API (NIC)", "rag"],
+        ["Zero PII", "Client-side analytics app for non-technical staff, running on hashed IDs (ASU)", "pii"],
+        ["3 departments", "Conflicting KPI logic resolved into one definition set (NIC)", "kpis"]
       ],
       start: [["How I work", "#how"], ["AlignED API and CI", "#work"], ["Emeritus College app", "#work"]]
     },
     ops: {
       pitch: "I turn manual workflows into measured, automated ones that leadership can run on.",
       proof: [
-        ["3 h → 20 min", "Manual reporting workflow automated across 5 databases (NIC)"],
-        ["$31,360 / yr", "Policy change quantified for decision makers (ASU)"],
-        ["Risk score", "Deadline-risk prioritization so at-risk accommodation requests escalate early (SAILS)"]
+        ["3 h → 20 min", "Manual reporting workflow automated across 5 databases (NIC)", "etl"],
+        ["$31,360 / yr", "Policy change quantified for decision makers (ASU)", "savings"],
+        ["Risk score", "Deadline-risk prioritization so at-risk accommodation requests escalate early (SAILS)", "risk"]
       ],
       start: [["AlignED product brief", "notes/aligned-product-brief.html"], ["SAILS experience", "#experience"], ["Emeritus College app", "#work"]]
     }
@@ -46,7 +133,7 @@
     var cfg = LENSES[key];
     pitchEl.textContent = cfg ? cfg.pitch : defaults.pitch;
     proofEl.innerHTML = cfg
-      ? cfg.proof.map(function (p) { return "<div><dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd></div>"; }).join("")
+      ? cfg.proof.map(function (p) { return "<div><dt>" + esc(p[0]) + (p[2] ? evBtn(p[2]) : "") + "</dt><dd>" + esc(p[1]) + "</dd></div>"; }).join("")
       : defaults.proof;
     if (startEl) {
       if (cfg) {
@@ -54,6 +141,7 @@
         startEl.hidden = false;
       } else { startEl.hidden = true; startEl.innerHTML = ""; }
     }
+    labelMarkers(proofEl);
     lensBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lens") === key ? "true" : "false"); });
     if (updateUrl) {
       try {
@@ -234,5 +322,34 @@
     dlg.querySelector(".demo-close").addEventListener("click", closeDemo);
     dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDemo(); });
     dlg.addEventListener("close", function () { frame.removeAttribute("src"); });
+  }
+
+  /* ---------- 7. Drag-the-typo-rate slider (data from the linkage experiment) ---------- */
+  labelMarkers(document);
+  var range = document.getElementById("typoRange");
+  if (range) {
+    var LEVELS = [0, 5, 10, 15, 20, 30, 40, 50];
+    var REC_A = [1.0, 0.4345, 0.187, 0.0775, 0.0205, 0.003, 0.0, 0.0005];
+    var REC_B = [1.0, 0.7845, 0.584, 0.4, 0.282, 0.092, 0.024, 0.003];
+    var dA = document.getElementById("dotsA"), dB = document.getElementById("dotsB");
+    function mkDots(el) { var h = ""; for (var i = 0; i < 100; i++) h += "<i></i>"; el.innerHTML = h; }
+    mkDots(dA); mkDots(dB);
+    function paint(el, n) {
+      var d = el.children;
+      for (var i = 0; i < d.length; i++) d[i].className = i < n ? "on" : "";
+    }
+    function update() {
+      var i = parseInt(range.value, 10);
+      var a = Math.round(REC_A[i] * 100), b = Math.round(REC_B[i] * 100);
+      paint(dA, a); paint(dB, b);
+      document.getElementById("numA").textContent = a;
+      document.getElementById("numB").textContent = b;
+      document.getElementById("typoOut").textContent = LEVELS[i] + "%";
+      range.setAttribute("aria-valuetext", LEVELS[i] + "% typo rate: exact match links " + a + " of 100, similarity match links " + b + " of 100");
+      dA.setAttribute("aria-label", "Exact matching links " + a + " of 100");
+      dB.setAttribute("aria-label", "Similarity matching links " + b + " of 100");
+    }
+    range.addEventListener("input", update);
+    update();
   }
 })();

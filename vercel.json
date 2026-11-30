@@ -5,5 +5,11 @@
       "destination": "https://www.loom.com/share/b5b72dccd0b149df8c9c6b9d8b1d580a",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/brief",
+      "destination": "/brief/index.html"
+    }
   ]
 }

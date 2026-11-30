@@ -85,11 +85,14 @@
       <button type="button" class="chip" data-lens="ops" aria-pressed="false">Ops &amp; Product</button>
     </div>
     <dl class="proof" id="proof">
-      <div><dt>3 h → 20 min</dt><dd>Reporting ETL across 5 databases, 120K+ records (NIC)</dd></div>
-      <div><dt>$31,360 / yr</dt><dd>Policy savings found with a client-side analytics app (ASU)</dd></div>
-      <div><dt>170 gaps</dt><dd>Statistically tested curriculum-to-market skill gaps (AlignED)</dd></div>
+      <div><dt>3 h → 20 min<sup class="evs"><button type="button" class="ev" data-ev="etl" aria-label="Show the source for this claim"></button></sup></dt><dd>Reporting ETL across 5 databases, 120K+ records (NIC)</dd></div>
+      <div><dt>$31,360 / yr<sup class="evs"><button type="button" class="ev" data-ev="savings" aria-label="Show the source for this claim"></button></sup></dt><dd>Policy savings found with a client-side analytics app (ASU)</dd></div>
+      <div><dt>170 gaps<sup class="evs"><button type="button" class="ev" data-ev="gaps" aria-label="Show the source for this claim"></button></sup></dt><dd>Statistically tested curriculum-to-market skill gaps (AlignED)</dd></div>
     </dl>
     <p class="start-here" id="startHere" hidden></p>
+    <p class="ev-legend">Numbered markers open the source for a claim.
+      <span class="ev-key"><i class="ev-sw pub"></i>Public: you can check it</span>
+      <span class="ev-key"><i class="ev-sw int"></i>Internal: private system, explained in interviews</span></p>
   </div>
 </section>
 
@@ -145,7 +148,7 @@
         <ul class="tags"><li>Python</li><li>SQL</li><li>LLMs</li><li>Statistics</li><li>Streamlit</li><li>FastAPI</li><li>Prefect</li><li>Docker</li><li>GitHub Actions</li></ul>
         <a class="status" id="status" href="https://github.com/shravanii15/AlignED/actions" target="_blank" rel="noopener" hidden><span class="pulse" aria-hidden="true"></span><span class="status-text"></span></a>
       </div>
-      <div class="keynum"><strong data-count="170">170</strong><span>significant skill gaps</span></div>
+      <div class="keynum"><strong data-count="170">170</strong><span>significant skill gaps<sup class="evs"><button type="button" class="ev" data-ev="gaps" aria-label="Show the source for this claim"></button></sup></span></div>
     </header>
     <div class="shots">
       <a class="shot" href="https://aligned-shravanikulkarni.streamlit.app" target="_blank" rel="noopener">
@@ -171,7 +174,7 @@
         <ul>
           <li>Matched 1,378 courses from 13 programs against 1,660 job postings on O*NET skills, and tested 170 skill gaps with z-tests and Fisher's exact test under FDR control.</li>
           <li>A validated, idempotent daily ingestion pipeline (retries, raw snapshots, de-duplication, audit tables), orchestrated with Prefect and run on GitHub Actions.</li>
-          <li>A versioned, authenticated, rate-limited REST API (FastAPI) with OpenAPI docs and Docker packaging, covered by 300+ automated tests gated in CI.</li>
+          <li>A versioned, authenticated, rate-limited REST API (FastAPI) with OpenAPI docs and Docker packaging, covered by 300+ automated tests gated in CI.<sup class="evs"><button type="button" class="ev" data-ev="tests" aria-label="Show the source for this claim"></button></sup></li>
           <li>A public Streamlit app with 724 ranked recommendations.</li>
         </ul>
         </details>
@@ -191,7 +194,7 @@
           <button type="button" data-set="held" aria-pressed="false">Held-out &middot; 50 fresh items</button>
         </div>
       </div>
-      <p class="flip-sub">Skill-extraction F1 score. Higher is better.</p>
+      <p class="flip-sub">Skill-extraction F1 score. Higher is better.<sup class="evs"><button type="button" class="ev" data-ev="f1" aria-label="Show the source for this claim"></button></sup></p>
       <div class="bars" id="flipRows"></div>
       <p class="flip-note" id="flipNote" aria-live="polite">On the 104 items I used while building, the LLM method led (F1 0.426 vs 0.364). Its similarity cutoff was tuned on these same items, so this result is optimistic.</p>
       <noscript><p class="flip-note">Development set: LLM 0.426, keyword 0.364. Held-out set: keyword 0.311, LLM 0.198.</p></noscript>
@@ -211,7 +214,7 @@
         <h3>Member analytics app, Emeritus College (ASU)</h3>
         <ul class="tags"><li>Python</li><li>Power Query</li><li>JavaScript</li><li>Chart.js</li><li>SheetJS</li><li>Power BI</li><li>Tableau</li></ul>
       </div>
-      <div class="keynum"><strong data-count="31360" data-prefix="$">$31,360</strong><span>a year, policy recommendation</span></div>
+      <div class="keynum"><strong data-count="31360" data-prefix="$">$31,360</strong><span>a year, policy recommendation<sup class="evs"><button type="button" class="ev" data-ev="savings" aria-label="Show the source for this claim"></button></sup></span></div>
     </header>
     <div class="grid">
       <div>
@@ -244,7 +247,70 @@
   </article>
 </section>
 
-<section class="wrap section band" id="how">
+<section id="broke" class="wrap section band">
+  <p class="kicker">Where it broke</p>
+  <h2>What went wrong, and what I did about it</h2>
+  <div class="broke-grid">
+    <article class="broke">
+      <span class="broke-n">01</span>
+      <h3>The LLM lost on fresh data</h3>
+      <p><b>What looked true.</b> The LLM extractor beat my keyword baseline, 0.426 to 0.364 F1, on the data I built with.</p>
+      <p><b>What was true.</b> On 50 unseen items it trailed, 0.198 to 0.311.</p>
+      <p><b>What I did.</b> Shipped the keyword method, and labeled the first number as optimistic.</p>
+      <a href="notes/keyword-baseline-vs-llm.html">Read the note &rarr;</a>
+    </article>
+    <article class="broke">
+      <span class="broke-n">02</span>
+      <h3>Correction removed most of the excitement</h3>
+      <p><b>What looked true.</b> 236 apparent skill gaps across the programs, and 9 of 67 skills looked like real demand trends.</p>
+      <p><b>What was true.</b> 170 gaps survived false-discovery correction. None of the trends did.</p>
+      <p><b>What I did.</b> Published only the survivors and labeled trends as early hints.</p>
+      <a href="https://github.com/shravanii15/AlignED/blob/main/docs/CASE_STUDY.md" target="_blank" rel="noopener">Read the case study &rarr;</a>
+    </article>
+    <article class="broke">
+      <span class="broke-n">03</span>
+      <h3>Python seemed to collapse from 40% to 7%</h3>
+      <p><b>What looked true.</b> A sudden drop in how often postings asked for Python.</p>
+      <p><b>What was true.</b> Newer postings carry only the first 500 characters of each description. Measured on the same 500 characters, the drop vanished.</p>
+      <p><b>What I did.</b> Re-measured the historical sample on the same basis before comparing.</p>
+      <a href="notes/aligned-product-brief.html">Read the product brief &rarr;</a>
+    </article>
+    <article class="broke">
+      <span class="broke-n">04</span>
+      <h3>Exact matching fell apart on typos</h3>
+      <p><b>What looked true.</b> An exact match on name and zip linked 100% of records when the data was clean.</p>
+      <p><b>What was true.</b> With typos at 5%, it linked only 43%. A zip-gated similarity match did better, and it degrades too.</p>
+      <p><b>What I did.</b> Ran a controlled experiment. Try it below.</p>
+      <a href="#typo">Try it &darr;</a>
+    </article>
+  </div>
+
+  <div class="typo" id="typo">
+    <div class="typo-head">
+      <div>
+        <h3>Drag the typo rate</h3>
+        <p class="typo-sub">100 members whose records were re-entered with typos. How many does each method still link to the right person?</p>
+      </div>
+      <label class="typo-ctl" for="typoRange"><span>Typo rate</span> <output id="typoOut" for="typoRange">5%</output>
+        <input type="range" id="typoRange" min="0" max="7" step="1" value="1"></label>
+    </div>
+    <div class="typo-grid">
+      <div class="typo-col">
+        <h4>Exact match on name + zip</h4>
+        <div class="dots" id="dotsA" role="img" aria-label="Dot chart for exact matching"></div>
+        <p class="typo-num"><strong id="numA">43</strong> of 100 linked</p>
+      </div>
+      <div class="typo-col">
+        <h4>Zip match + name similarity</h4>
+        <div class="dots" id="dotsB" role="img" aria-label="Dot chart for similarity matching"></div>
+        <p class="typo-num"><strong id="numB">78</strong> of 100 linked</p>
+      </div>
+    </div>
+    <p class="typo-note">A synthetic experiment from my membership-analytics project: 400 made-up identities, 5 random trials per level, with typos, transposed letters and altered zip digits. Wrongly linked records stayed at 0% for both methods. It shows how the methods behave, not anything about real members.<sup class="evs"><button type="button" class="ev" data-ev="linkage" aria-label="Show the source for this claim"></button></sup> <a href="https://github.com/shravanii15/Emeritus-membership-analytics" target="_blank" rel="noopener">Repository</a></p>
+  </div>
+</section>
+
+<section class="wrap section" id="how">
   <p class="kicker">How I work</p>
   <h2>Three habits, each with proof</h2>
   <div class="principles">
@@ -269,7 +335,7 @@
   </div>
 </section>
 
-<section id="experience" class="wrap section">
+<section id="experience" class="wrap section band">
   <p class="kicker">Experience</p>
   <h2>Where I've done the work</h2>
 
@@ -279,7 +345,7 @@
       <div class="job-body">
       <ul>
         <li>Turned a manual accommodation workflow into a data product: a Python/SQL pipeline on AIM exports feeding a Power BI view of turnaround, backlog, and deadline risk, used by program leadership to staff vendor work.</li>
-        <li>Introduced a deadline-risk score (time to due date, media length, vendor history) to prioritize caption and transcript requests, so at-risk accommodations are escalated early instead of at the deadline.</li>
+        <li>Introduced a deadline-risk score (time to due date, media length, vendor history) to prioritize caption and transcript requests, so at-risk accommodations are escalated early instead of at the deadline.<sup class="evs"><button type="button" class="ev" data-ev="risk" aria-label="Show the source for this claim"></button></sup></li>
       </ul>
       <details class="more"><summary>More from this role</summary>
       <ul>
@@ -304,13 +370,13 @@
       <div class="meta"><h3>Analytics &amp; Automation Intern</h3><p>National Informatics Centre (NIC), Government of India</p><span class="when">Jun 2024 – Dec 2024</span></div>
       <div class="job-body">
       <ul>
-        <li>Co-built Jigyasa, a RAG assistant (Llama 3, LlamaIndex, Hugging Face embeddings, vector DB) served through a Django REST API.</li>
-        <li>Re-engineered a 3-hour manual reporting workflow into automated Python/SQL ETL across 5 source databases (120K+ records) with stage-level validation, cutting runtime to 20 minutes (89% faster).</li>
+        <li>Co-built Jigyasa, a RAG assistant (Llama 3, LlamaIndex, Hugging Face embeddings, vector DB) served through a Django REST API.<sup class="evs"><button type="button" class="ev" data-ev="rag" aria-label="Show the source for this claim"></button></sup></li>
+        <li>Re-engineered a 3-hour manual reporting workflow into automated Python/SQL ETL across 5 source databases (120K+ records) with stage-level validation, cutting runtime to 20 minutes (89% faster).<sup class="evs"><button type="button" class="ev" data-ev="etl" aria-label="Show the source for this claim"></button></sup></li>
       </ul>
       <details class="more"><summary>More from this role</summary>
       <ul>
-        <li>Standardized KPI definitions across 3 departments, resolving conflicting metric logic into one view for leadership.</li>
-        <li>Profiled and refactored the SQL behind 15+ Power BI reports, cutting median query latency 57% (4.2s to 1.8s).</li>
+        <li>Standardized KPI definitions across 3 departments, resolving conflicting metric logic into one view for leadership.<sup class="evs"><button type="button" class="ev" data-ev="kpis" aria-label="Show the source for this claim"></button></sup></li>
+        <li>Profiled and refactored the SQL behind 15+ Power BI reports, cutting median query latency 57% (4.2s to 1.8s).<sup class="evs"><button type="button" class="ev" data-ev="latency" aria-label="Show the source for this claim"></button></sup></li>
       </ul>
       </details>
       </div>
@@ -318,7 +384,7 @@
   </div>
 </section>
 
-<section id="projects" class="wrap section band">
+<section id="projects" class="wrap section">
   <p class="kicker">More projects</p>
   <h2>Smaller builds, same standards</h2>
   <div class="cards">
@@ -326,12 +392,12 @@
       <a class="card-img" href="https://github.com/shravanii15/financial-data-etl-pipeline" target="_blank" rel="noopener"><img src="assets/financial-report.webp" alt="Run report from the financial data pipeline: 11 of 13 validation checks passed, 31 anomalies flagged, with a table of failing data-quality checks" width="1300" height="1034" loading="lazy"></a>
       <div class="card-top">
         <h3>Financial Data ETL &amp; Governance Pipeline</h3>
-        <div class="keynum sm"><strong data-count="13">13</strong><span>data-contract checks per run</span></div>
+        <div class="keynum sm"><strong data-count="13">13</strong><span>data-contract checks per run<sup class="evs"><button type="button" class="ev" data-ev="checks" aria-label="Show the source for this claim"></button></sup></span></div>
       </div>
       <ul class="tags"><li>Python</li><li>SQL</li><li>Pandas</li><li>DuckDB</li><li>pytest</li></ul>
       <ul>
         <li>Built a governed DuckDB warehouse from 3 public financial sources with staged extract-validate-load and reproducible runs.</li>
-        <li>Enforced 13 data-contract checks per run (nulls, uniqueness, ranges, referential integrity). They caught 40 of 503 S&amp;P 500 tickers missing from one source's snapshot.</li>
+        <li>Enforced 13 data-contract checks per run (nulls, uniqueness, ranges, referential integrity). They caught 40 of 503 S&amp;P 500 tickers missing from one source's snapshot.<sup class="evs"><button type="button" class="ev" data-ev="checks" aria-label="Show the source for this claim"></button></sup></li>
         <li>Flagged market anomalies with a rolling z-score model (22 VIX spikes, 9 valuation outliers), with pytest coverage and audit reports.</li>
       </ul>
       <div class="card-foot"><a class="btn sm" href="https://github.com/shravanii15/financial-data-etl-pipeline" target="_blank" rel="noopener">GitHub</a></div>
@@ -340,20 +406,20 @@
       <a class="card-img" href="https://github.com/shravanii15/Adventureworks-powerbi-dashboard" target="_blank" rel="noopener"><img src="assets/adventureworks.webp" alt="AdventureWorks Power BI executive dashboard showing $24.9M revenue, $10.5M profit, 25.2K orders and a 2.2% return rate" width="1102" height="631" loading="lazy"></a>
       <div class="card-top">
         <h3>AdventureWorks Retail Analytics Report</h3>
-        <div class="keynum sm"><strong>$24.9M</strong><span>revenue analyzed, 25.2K orders</span></div>
+        <div class="keynum sm"><strong>$24.9M</strong><span>revenue analyzed, 25.2K orders<sup class="evs"><button type="button" class="ev" data-ev="aw" aria-label="Show the source for this claim"></button></sup></span></div>
       </div>
       <ul class="tags"><li>Power BI</li><li>DAX</li><li>Star schema</li></ul>
       <ul>
         <li>Modeled sales data as a star schema (one fact table, six lookup tables) so revenue and orders can be analyzed across six dimensions.</li>
         <li>Wrote the DAX measures behind the KPIs, kept in the data model, and added a what-if price slider and a metric selector.</li>
-        <li>Delivered an 8-page report covering $24.9M in revenue and 25.2K orders.</li>
+        <li>Delivered an 8-page report covering $24.9M in revenue and 25.2K orders.<sup class="evs"><button type="button" class="ev" data-ev="aw" aria-label="Show the source for this claim"></button></sup></li>
       </ul>
       <div class="card-foot"><a class="btn sm" href="https://github.com/shravanii15/Adventureworks-powerbi-dashboard" target="_blank" rel="noopener">GitHub</a></div>
     </article>
   </div>
 </section>
 
-<section id="notes" class="wrap section">
+<section id="notes" class="wrap section band">
   <p class="kicker">Notes</p>
   <h2>Short write-ups</h2>
   <div class="notes-grid">
@@ -372,7 +438,7 @@
   </div>
 </section>
 
-<section id="about" class="wrap section band">
+<section id="about" class="wrap section">
   <p class="kicker">Background</p>
   <h2>Education, skills, certifications</h2>
   <div class="grid two">
@@ -419,6 +485,7 @@
   <div class="demo-frame"><iframe data-src="https://www.loom.com/embed/b5b72dccd0b149df8c9c6b9d8b1d580a?hide_owner=true&amp;hide_share=true&amp;hide_title=true" title="AlignED demo video" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
   <p class="demo-fallback"><a href="/aligned-demo" target="_blank" rel="noopener">Video not loading? Open it on Loom</a></p>
 </dialog>
+<div id="evPop" class="ev-pop" role="dialog" aria-label="Source for this claim" hidden></div>
 <script src="app.js" defer></script>
 <script>
   (function () {

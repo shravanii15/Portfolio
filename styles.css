@@ -92,6 +92,54 @@ h1{font-size:min(3rem,4.4vw);white-space:nowrap;letter-spacing:-.02em;margin:20p
 .demo-fallback a{color:#9be7dd}
 @media (max-width:860px){.demo-grid{grid-template-columns:1fr;gap:26px}}
 
+/* evidence markers + popover */
+.evs{margin-left:3px;vertical-align:super;line-height:0;font-size:1rem}
+.ev{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;font:700 .66rem/1 var(--font-head);cursor:pointer;vertical-align:middle;transition:transform .15s,background .15s}
+.ev:hover{transform:scale(1.12)}
+.ev:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ev-pub{background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--accent)}
+.ev-int{background:transparent;color:var(--muted);border:1.5px dashed var(--muted)}
+.ev-legend{position:relative;z-index:1;margin:16px 0 0;font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.ev-key{display:inline-flex;align-items:center;gap:7px}
+.ev-sw{display:inline-block;width:11px;height:11px;border-radius:50%}
+.ev-sw.pub{background:var(--accent)}
+.ev-sw.int{border:1.5px dashed var(--muted)}
+.ev-pop{position:absolute;z-index:60;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-lg);padding:14px 16px;font-size:.88rem;line-height:1.5}
+.ev-pop[hidden]{display:none}
+.ev-pop-top{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.ev-pop-n{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:700 .72rem var(--font-head)}
+.ev-badge{font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:999px}
+.ev-badge.pub{background:var(--accent-soft);color:var(--accent)}
+.ev-badge.int{border:1px dashed var(--muted);color:var(--muted)}
+.ev-pop-claim{margin:0 0 4px;font-weight:700}
+.ev-pop-text{margin:0 0 8px;color:var(--muted)}
+.ev-pop-links{margin:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:600}
+
+/* where it broke */
+.broke-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.broke{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow)}
+.broke-n{display:inline-block;font:800 .8rem var(--font-head);color:var(--accent);margin-bottom:6px}
+.broke h3{margin-bottom:12px}
+.broke p{font-size:.94rem;margin-bottom:8px;color:var(--text)}
+.broke p b{font-weight:600;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:1px}
+.broke a{display:inline-block;margin-top:6px;font-weight:600;font-size:.92rem}
+.typo{margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow)}
+.typo-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:22px}
+.typo-head h3{margin-bottom:6px}
+.typo-sub{margin:0;color:var(--muted);max-width:56ch;font-size:.95rem}
+.typo-ctl{display:flex;align-items:center;gap:12px;font-weight:600;font-size:.92rem}
+.typo-ctl output{min-width:3ch;font:800 1.5rem var(--font-head);color:var(--accent)}
+.typo-ctl input{width:min(260px,50vw);accent-color:var(--accent)}
+.typo-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.typo-col h4{margin:0 0 12px;font-size:.78rem}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;max-width:420px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);transition:background .25s,border-color .25s}
+.dots i.on{background:var(--accent);border-color:var(--accent)}
+.typo-num{margin:12px 0 0;color:var(--muted)}
+.typo-num strong{font:800 2rem var(--font-head);color:var(--text);margin-right:4px}
+.typo-note{margin:24px 0 0;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;max-width:90ch}
+@media (max-width:860px){.broke-grid,.typo-grid{grid-template-columns:1fr}.typo{padding:22px}.dots{max-width:none}}
+
 /* voices */
 .voices{padding-top:48px}
 .voices-label{margin:0 0 14px;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
