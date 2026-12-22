@@ -179,3 +179,4 @@ dialog.vd::backdrop{background:rgba(0,0,0,.7)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 @media(max-width:860px){.photo{width:168px;height:168px}}
+.tile .shot{display:block;margin:0 0 16px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}.tile .shot img{display:block;width:100%;height:auto}
