@@ -8,6 +8,10 @@
   ],
   "rewrites": [
     {
+      "source": "/classic",
+      "destination": "/classic.html"
+    },
+    {
       "source": "/brief",
       "destination": "/brief/index.html"
     }
