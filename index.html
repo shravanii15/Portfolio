@@ -32,7 +32,7 @@
 <a href="#experience" style="position:absolute;left:-999px" onfocus="this.style.left='8px';this.style.top='8px';this.style.zIndex=99;this.style.background='#fff';this.style.padding='8px 12px'">Skip to content</a>
 <div class="nav"><div class="w">
   <a class="brand" href="#top"><span class="mark">SK</span>Shravani Kishor Kulkarni</a>
-  <nav aria-label="Primary"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#live">Live data</a><a href="#skills">Skills</a><a href="#education">Education</a><a class="cta" href="#contact">Contact</a></nav>
+  <nav aria-label="Primary"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a class="cta" href="#contact">Contact</a></nav>
 </div></div>
 
 <main id="top">
@@ -90,34 +90,15 @@
   </div>
 </div></section>
 
-<section id="more"><div class="w">
+<section class="band" id="more"><div class="w">
   <div class="tiles">
     <article class="tile reveal"><div class="k"><b>Analytics app</b>Higher education</div><h3>Emeritus College member analytics</h3><p>570 records unified into one source of truth, with a privacy-by-design app that stores no PII. Built on private data, so there is a public synthetic version of the methods.</p><div class="m"><b>$31,360 / yr</b><span>policy recommendation found</span></div><div class="lk"><a href="https://emeritus-membership-analytics.streamlit.app" target="_blank" rel="noopener">Synthetic demo ↗</a></div></article>
     <article class="tile reveal"><div class="k"><b>Data engineering</b>Finance</div><h3>Financial data ETL &amp; governance</h3><a class="shot" href="https://github.com/shravanii15/financial-data-etl-pipeline" target="_blank" rel="noopener"><img src="assets/financial-etl-report.webp" width="1100" height="630" loading="lazy" alt="Run report from the financial data pipeline: 11 of 13 validation checks passed, 31 anomalies flagged, 3 warehouse tables"></a><p>A governed DuckDB warehouse built from 3 public sources. Thirteen data-contract checks per run caught 40 of 503 S&amp;P 500 tickers missing from one source.</p><div class="m"><b>13 checks / run</b><span>22 VIX spikes, 9 valuation outliers flagged</span></div><div class="lk"><a href="https://github.com/shravanii15/financial-data-etl-pipeline" target="_blank" rel="noopener">GitHub ↗</a></div></article>
     <article class="tile reveal"><div class="k"><b>BI reporting</b>Retail</div><h3>AdventureWorks retail report</h3><a class="shot" href="https://github.com/shravanii15/Adventureworks-powerbi-dashboard" target="_blank" rel="noopener"><img src="assets/adventureworks-dashboard.webp" width="1102" height="631" loading="lazy" alt="Executive dashboard page of the AdventureWorks Power BI report: KPI cards, revenue trend and top products"></a><p>A star-schema Power BI report with DAX measures, a what-if price slider and a metric selector, across eight pages.</p><div class="m"><b>$24.9M</b><span>revenue analyzed, 25.2K orders</span></div><div class="lk"><a href="https://github.com/shravanii15/Adventureworks-powerbi-dashboard" target="_blank" rel="noopener">GitHub ↗</a></div></article>
   </div>
   <div class="tiles t2">
-    <article class="tile reveal"><div class="k"><b>AI app</b>Nutrition · Live</div><h3>Biteproof: a calorie tracker you can check</h3><a class="shot" href="https://biteproof.onrender.com" target="_blank" rel="noopener"><img src="assets/biteproof-proof.webp" width="585" height="380" loading="lazy" alt="Biteproof proof view: a cooked beef patty with its USDA FoodData Central source and calories worked out as 250 x 150 / 100 = 375 kcal"></a><p>The model reads a food photo and estimates ingredients and weights. Every calorie comes from USDA data, and each one has a proof view showing the source and the arithmetic. Tested against 40 weighed meals.</p><div class="m"><b>32.7% error</b><span>vs 63.0% for always guessing the average dish</span></div><div class="lk"><a href="https://biteproof.onrender.com" target="_blank" rel="noopener">Live app ↗</a><a href="https://github.com/shravanii15/Biteproof" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-    <article class="tile reveal"><div class="k"><b>In progress</b>Healthcare information</div><h3>Label Check: a drug-label assistant</h3><p>A plain-word site over 590 FDA drug labels that shows sentences copied from the label with their source, and refuses when the label does not support an answer. Still being built. Answers are judged by Claude only, with no human reviewer yet.</p><div class="m"><b>590 labels, 137 tests</b><span>not medical advice</span></div><div class="lk"><a href="https://shravanii15.github.io/drug-label-assistant/" target="_blank" rel="noopener">Live site ↗</a><a href="https://github.com/shravanii15/drug-label-assistant" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-  </div>
-</div></section>
-
-<section class="band" id="live"><div class="w">
-  <h2 class="head reveal">The job market, right now</h2>
-  <p class="sub reveal" id="pl-lead">Pulled straight from the AlignED repo. Loading…</p>
-  <div class="pulse" id="pulseBox" hidden>
-    <div class="pcard">
-      <div class="ph"><h3>Skills in data-job postings</h3><span id="pl-when"></span></div>
-      <div class="key"><span><i class="kd"></i>Recent postings</span><span><i class="ko"></i>Historical sample</span><span>▲▼ shift survives correction</span></div>
-      <div id="pl-rows"></div><p class="fine" id="pl-note"></p>
-    </div>
-    <div class="pcard">
-      <div class="ph"><h3>Check any skill</h3><span>live, same file</span></div>
-      <label for="skIn" class="fine" style="margin:0">Type a skill, for example Snowflake</label>
-      <input id="skIn" class="sk-in" list="skList" type="text" autocomplete="off" placeholder="Python, dbt, Spark, Tableau..." spellcheck="false"><datalist id="skList"></datalist>
-      <div id="skOut" aria-live="polite" style="min-height:140px"></div>
-      <div class="mv" id="mvList"></div>
-    </div>
+    <article class="tile reveal"><div class="k"><b>AI app</b>Nutrition · Live</div><h3>Biteproof: a calorie tracker you can check</h3><div class="px dk" id="proofx"><div class="pxh"><b>Try the proof</b><span>Beef patty, USDA #174032</span></div><label class="pxr" for="grams">Portion <output id="gOut">150 g</output></label><input id="grams" type="range" min="50" max="300" step="10" value="150" aria-label="Portion in grams"><div class="pxl"><span>Calories</span><span>250 × <i id="g1">150</i> / 100 = <b id="oC">375 kcal</b></span></div><div class="pxl"><span>Protein</span><span>25.9 × <i id="g2">150</i> / 100 = <b id="oP">38.9 g</b></span></div><div class="pxl"><span>Fat</span><span>15.4 × <i id="g3">150</i> / 100 = <b id="oF">23.1 g</b></span></div></div><p>The model reads a food photo and estimates ingredients and weights. Every calorie comes from USDA data, and each one has a proof view showing the source and the arithmetic. Tested against 40 weighed meals.</p><div class="m"><b>32.7% error</b><span>vs 63.0% for always guessing the average dish</span></div><div class="lk"><a href="https://biteproof.onrender.com" target="_blank" rel="noopener">Live app ↗</a><a href="https://github.com/shravanii15/Biteproof" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+    <article class="tile reveal"><div class="k"><b>In progress</b>Healthcare information</div><h3>Label Check: a drug-label assistant</h3><p>A plain-word site over 590 FDA drug labels that shows sentences copied from the label with their source, and refuses when the label does not support an answer. Still being built. Answers are judged by Claude only, with no human reviewer yet.</p><div class="px" aria-label="Outcome of 800 AI-written answers"><div class="pxh"><b>What happened to 800 AI answers</b></div><div class="stack"><i style="width:72.9%" class="s1"></i><i style="width:5.1%" class="s2"></i><i style="width:22%" class="s3"></i></div><div class="pxl"><span><em class="d s1"></em>Shown as answers</span><b>583</b></div><div class="pxl"><span><em class="d s2"></em>Held back</span><b>41</b></div><div class="pxl"><span><em class="d s3"></em>Not stated on the label</span><b>176</b></div><p class="fine">Of 100 sampled answers, 57 were correct, 33 partly, 10 wrong, judged by Claude.</p></div><div class="m"><b>590 labels, 137 tests</b><span>not medical advice</span></div><div class="lk"><a href="https://shravanii15.github.io/drug-label-assistant/" target="_blank" rel="noopener">Live site ↗</a><a href="https://github.com/shravanii15/drug-label-assistant" target="_blank" rel="noopener">GitHub ↗</a></div></article>
   </div>
 </div></section>
 
@@ -202,25 +183,9 @@
     Promise.all([get("actions/workflows/run_tests.yml/runs?per_page=1&branch=main"),get("actions/workflows/fetch_adzuna.yml/runs?per_page=1&branch=main")]).then(function(a){
       var t=a[0].workflow_runs[0],p=a[1].workflow_runs[0];if(!t||!p)throw 0;var ok=t.conclusion==="success"&&p.conclusion==="success",stale=(Date.now()-new Date(p.updated_at))>3*864e5,c=document.getElementById("livechip");
       c.classList.toggle("warn",!ok||stale);document.getElementById("lvText").textContent="Live: AlignED tests "+(t.conclusion==="success"?"passing":(t.conclusion||"running"))+", daily data job ran "+ago(p.updated_at);c.hidden=false}).catch(function(){})})();
-  // market pulse
-  (function(){var box=document.getElementById("pulseBox");
-    fetch("https://raw.githubusercontent.com/shravanii15/AlignED/main/data/market_pulse/latest.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-      var sk=d.skills.slice().sort(function(a,b){return b.recent_count-a.recent_count}).slice(0,8),mx=Math.max.apply(null,sk.map(function(s){return Math.max(s.recent_rate,s.historical_rate)})),h="";
-      sk.forEach(function(s){var ar=s.shift_confirmed?(s.difference>0?" ▲":" ▼"):"";h+='<div class="prow"><span>'+esc(s.skill)+ar+'</span><div class="tr"><i class="bd" style="width:'+(s.recent_rate/mx*100).toFixed(1)+'%"></i><i class="bo" style="width:'+(s.historical_rate/mx*100).toFixed(1)+'%"></i></div><span class="vl">'+(s.recent_rate*100).toFixed(1)+'% <small>vs '+(s.historical_rate*100).toFixed(1)+'%</small></span></div>'});
-      document.getElementById("pl-rows").innerHTML=h;var m=Math.round((Date.now()-new Date(d.refreshed_at))/36e5);
-      document.getElementById("pl-when").textContent="refreshed "+(m<48?m+" h ago":Math.round(m/24)+" days ago");
-      document.getElementById("pl-lead").textContent=d.recent_postings.toLocaleString("en-US")+" recent job postings compared with a historical sample of "+d.historical_postings.toLocaleString("en-US")+". Pulled straight from the AlignED repo, where the pipeline refreshes it on a schedule.";
-      document.getElementById("pl-note").textContent="Share of postings naming each skill, measured on the first "+d.text_window_chars+" characters of every description so recent and historical are comparable. ▲▼ marks shifts that survive multiple-comparison correction; the others are early hints.";
-      var by={};d.skills.forEach(function(s){by[s.skill.toLowerCase()]=s});document.getElementById("skList").innerHTML=d.skills.map(function(s){return'<option value="'+esc(s.skill)+'">'}).join("");
-      var inp=document.getElementById("skIn"),o=document.getElementById("skOut");
-      function show(q){var s=by[q.trim().toLowerCase()];if(!q.trim()){o.innerHTML='<p class="skv">Pick one of the '+d.skills.length+' tracked skills.</p>';return}
-        if(!s){o.innerHTML='<p class="skv">Not tracked. This covers '+d.skills.length+' skills; try Python, SQL or Snowflake.</p>';return}
-        var pp=s.difference*100;o.innerHTML='<div class="skb"><strong>'+(s.recent_rate*100).toFixed(1)+'%</strong> <span>of recent postings ('+s.recent_count.toLocaleString("en-US")+' of '+d.recent_postings.toLocaleString("en-US")+')</span></div><div class="sks">vs '+(s.historical_rate*100).toFixed(1)+'% in the historical sample, '+(pp>0?"+":"")+pp.toFixed(1)+' points</div><p class="skv">'+(s.shift_confirmed?'<b>Confirmed shift.</b> It survives multiple-comparison correction (q = '+s.q_value.toFixed(3)+').':'<b>Early hint, not confirmed.</b> After correction (q = '+s.q_value.toFixed(2)+') I do not call this a real change.')+'</p>'}
-      inp.addEventListener("input",function(){show(inp.value)});inp.value="Snowflake";show("Snowflake");
-      var mv=d.skills.filter(function(s){return s.shift_confirmed}).sort(function(a,b){return Math.abs(b.difference)-Math.abs(a.difference)}).slice(0,5);
-      var ml=document.getElementById("mvList");ml.innerHTML=mv.map(function(s){return'<button type="button" data-s="'+esc(s.skill)+'">'+esc(s.skill)+' '+(s.difference>0?"▲ +":"▼ ")+(s.difference*100).toFixed(1)+' pts</button>'}).join("");
-      ml.querySelectorAll("button").forEach(function(b){b.onclick=function(){inp.value=b.dataset.s;show(b.dataset.s)}});
-      box.hidden=false}).catch(function(){document.getElementById("live").hidden=true})})();
+  // biteproof proof calculator
+  (function(){var r=document.getElementById("grams");function u(){var g=+r.value;document.getElementById("gOut").textContent=g+" g";["g1","g2","g3"].forEach(function(i){document.getElementById(i).textContent=g});
+    document.getElementById("oC").textContent=Math.round(250*g/100)+" kcal";document.getElementById("oP").textContent=(25.9*g/100).toFixed(1)+" g";document.getElementById("oF").textContent=(15.4*g/100).toFixed(1)+" g"}r.addEventListener("input",u);u()})();
   // flip chart
   var D={dev:{k:.364,l:.426,t:"On the 104 items I built with, the LLM led. Its cutoff was tuned on these same items, so this result is optimistic."},held:{k:.311,l:.198,t:"On 50 fresh items, labeled before either method ran, the keyword baseline won. That is the number I trust."}};
   function set(s){var d=D[s];[["K",d.k,d.k>d.l],["L",d.l,d.l>d.k]].forEach(function(a){var f=document.getElementById("f"+a[0]);f.style.width=(a[1]/.5*100)+"%";f.textContent=a[1].toFixed(3);document.getElementById("b"+a[0]).classList.toggle("win",a[2])});
