@@ -243,3 +243,9 @@ dialog.vd::backdrop{background:rgba(0,0,0,.7)}
 .st{padding:18px 0;border-top:1px solid #2c2c2e}.st:first-child{border-top:0;padding-top:4px}.st:last-child{padding-bottom:4px}
 .st b{display:block;font:700 2.6rem/1 var(--sans);letter-spacing:-.045em}.st span{color:#8e8e93;font-size:.9rem;display:block;margin-top:8px}
 @media(max-width:860px){.duo{grid-template-columns:1fr}.tabbar button{padding:9px 13px;font-size:.82rem}}
+.pj .trio{max-width:none;margin:0;grid-template-columns:repeat(3,auto);justify-content:start;gap:0}
+.pj .trio div{padding:0 22px}.pj .trio div:first-child{padding-left:0}
+.pj .trio b{font-size:clamp(1.6rem,3vw,2.2rem)}
+.pjv .flip{max-width:none;margin:0;padding:0;background:none;border:0}
+.pjv .flip .t{height:36px}.pjv .bar{margin-bottom:14px}.pjv .verdict{min-height:4.2em}
+@media(max-width:860px){.pj .trio{grid-template-columns:repeat(3,1fr)}.pj .trio div{padding:0 10px}}
