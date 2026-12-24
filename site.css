@@ -194,5 +194,7 @@ dialog.vd::backdrop{background:rgba(0,0,0,.7)}
 .pxl i{font-style:normal}.px.dk .pxl b{color:var(--acc-d)}
 .stack{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;margin-bottom:12px}.stack i{display:block;height:100%}
 .s1{background:#1d1d1f}.s2{background:#ff9f0a}.s3{background:#c7c7cc}
-.d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.dt{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
 .px .fine{margin:10px 0 0}
+@media(min-width:861px){.broke{grid-template-columns:repeat(3,1fr);margin-top:34px}#broke{padding:84px 0}}
+.bk{padding:26px}.bk h3{font-size:1.15rem;margin-bottom:12px}.typo{padding:28px}.dots{max-width:300px}
