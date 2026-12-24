@@ -198,3 +198,29 @@ dialog.vd::backdrop{background:rgba(0,0,0,.7)}
 .px .fine{margin:10px 0 0}
 @media(min-width:861px){.broke{grid-template-columns:repeat(3,1fr);margin-top:34px}#broke{padding:84px 0}}
 .bk{padding:26px}.bk h3{font-size:1.15rem;margin-bottom:12px}.typo{padding:28px}.dots{max-width:300px}
+/* featured: biteproof, label check */
+.pj{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;background:#0b0b0c;border:1px solid #2a2a2c;border-radius:26px;padding:44px;margin-top:56px;text-align:left}
+.pj h3{font:700 clamp(1.7rem,3.2vw,2.3rem)/1.08 var(--sans);letter-spacing:-.04em;margin:14px 0}
+.pj>div>p{color:#a1a1a6;margin:0 0 22px}
+.pj .links.lf{justify-content:flex-start;margin-top:24px}
+.pj .bar{margin:0 0 14px}
+.pj .bar .t{height:36px}
+.pjv{background:#161618;border-radius:18px;padding:26px}
+.stp{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8e8e93;margin:0 0 8px}
+.pjv .pxr{font-size:.9rem;color:#d2d2d7;margin:0 0 6px;display:block}.pjv .pxr output{color:var(--acc-d);font-weight:700}
+.pjv input[type=range]{width:100%;accent-color:var(--acc-d);margin:0 0 20px}
+.src{font-size:.88rem;color:#d2d2d7;margin:0 0 20px}
+.big{font:700 3.4rem/1 var(--sans);letter-spacing:-.05em;margin:0 0 10px;color:#fff}.big small{font-size:1.1rem;font-weight:600;color:#8e8e93;letter-spacing:0}
+.pjv .pxl{color:#d2d2d7}.pjv .pxl span:last-child{color:#8e8e93}.pjv .pxl b{color:var(--acc-d)}
+.pjv .fine{color:#8e8e93;margin:14px 0 0}
+.pvh{margin:0 0 14px;font:600 1rem var(--sans);letter-spacing:-.01em}
+.seg2{display:inline-flex;background:#1c1c1e;border-radius:99px;padding:3px;margin-bottom:22px;flex-wrap:wrap}
+.seg2 button{font:600 .8rem var(--sans);padding:8px 14px;border:0;border-radius:99px;background:transparent;color:#a1a1a6;cursor:pointer}
+.seg2 button[aria-pressed="true"]{background:#f5f5f7;color:#000}
+.mr{display:grid;grid-template-columns:104px 1fr 30px;gap:12px;align-items:center;margin-bottom:12px;font-size:.88rem;color:#d2d2d7}
+.mr .t{height:14px;background:#1c1c1e;border-radius:99px;overflow:hidden}
+.mr .t i{display:block;height:100%;width:0;border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.mr .bc{background:var(--acc-d)}.mr .bp{background:#ff9f0a}.mr .bw{background:#ff453a}
+.mr b{text-align:right;color:#fff}
+.pjv .verdict{min-height:3.2em;margin-top:14px}
+@media(max-width:860px){.pj{grid-template-columns:1fr;padding:26px;gap:28px}.mr{grid-template-columns:92px 1fr 28px}}

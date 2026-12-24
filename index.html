@@ -70,6 +70,29 @@
 <section class="dark" id="projects"><div class="w">
   <h2 class="head center reveal">Featured Projects</h2>
   <p class="sub center reveal">A closer look at selected work.</p>
+  <div class="pj reveal">
+    <div>
+      <span class="kind">Biteproof <em>Live · Python · FastAPI · DuckDB · dbt</em></span>
+      <h3>A calorie tracker you can check</h3>
+      <p>Snap a meal. The AI guesses the ingredients and their weights. Code then works out every calorie from USDA data, and each number opens into a proof you can verify.</p>
+      <div class="bar win"><div class="n"><span>Biteproof</span><span>calorie error, 40 weighed meals</span></div><div class="t"><div class="f" style="width:46.7%">32.7%</div></div></div>
+      <div class="bar"><div class="n"><span>Always guess the average dish</span><span>lower is better</span></div><div class="t"><div class="f" style="width:90%">63.0%</div></div></div>
+      <div class="links lf"><a class="btn o" href="https://biteproof.onrender.com" target="_blank" rel="noopener">Live app</a><a class="btn o" href="https://github.com/shravanii15/Biteproof" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+    <div class="pjv">
+      <p class="stp">1 · The AI looks at the photo</p>
+      <label class="pxr" for="grams">It sees a cooked beef patty and guesses <output id="gOut">150 g</output></label>
+      <input id="grams" type="range" min="50" max="300" step="10" value="150" aria-label="Weight the AI guessed, in grams">
+      <p class="stp">2 · Code looks it up</p>
+      <p class="src">USDA FoodData Central #174032, per 100 g: 250 kcal, 25.9 g protein, 15.4 g fat</p>
+      <p class="stp">3 · Code does the arithmetic</p>
+      <div class="big"><span id="oC">375</span> <small>kcal</small></div>
+      <div class="pxl"><span>250 × <i id="g1">150</i> / 100</span><span>calories</span></div>
+      <div class="pxl"><span>25.9 × <i id="g2">150</i> / 100 = <b id="oP">38.9 g</b></span><span>protein</span></div>
+      <div class="pxl"><span>15.4 × <i id="g3">150</i> / 100 = <b id="oF">23.1 g</b></span><span>fat</span></div>
+      <p class="fine">Wrong guess? Drag it. The model never supplies calories, so the sum follows.</p>
+    </div>
+  </div>
   <div class="feat reveal">
     <span class="kind">AlignED <em>Python · SQL · LLMs</em></span>
     <h3>Curriculum-to-Market Gap Engine</h3>
@@ -88,17 +111,30 @@
     <div class="pills"><span>Python</span><span>SQL</span><span>FastAPI</span><span>Prefect</span><span>Docker</span><span>GitHub Actions</span><span>Streamlit</span></div>
     <div class="links"><a class="btn o" href="https://aligned-shravanikulkarni.streamlit.app" target="_blank" rel="noopener">Live app</a><a class="btn o" href="https://github.com/shravanii15/AlignED" target="_blank" rel="noopener">GitHub</a><a class="btn o" href="https://github.com/shravanii15/AlignED/blob/main/docs/EVALUATION.md" target="_blank" rel="noopener">Evaluation</a><a class="btn o" href="notes/keyword-baseline-vs-llm.html">Read the note</a></div>
   </div>
+  <div class="pj reveal" style="margin-top:70px">
+    <div>
+      <span class="kind">Label Check <em>In progress · Python · DuckDB · dbt</em></span>
+      <h3>A drug-label assistant that knows when to refuse</h3>
+      <p>A plain-word site over 590 FDA drug labels. It shows sentences copied from the label with their source, and says so when the label does not support an answer. Still being built. Every judgment so far was made by Claude, with no human reviewer yet. Not medical advice.</p>
+      <div class="links lf"><a class="btn o" href="https://shravanii15.github.io/drug-label-assistant/" target="_blank" rel="noopener">Live site</a><a class="btn o" href="https://github.com/shravanii15/drug-label-assistant" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+    <div class="pjv">
+      <h4 class="pvh">Which would you trust on a medicine label?</h4>
+      <div class="seg2" role="group" aria-label="Choose method"><button type="button" data-m="copy" aria-pressed="true">Copied label sentences</button><button type="button" data-m="ai" aria-pressed="false">AI-written answers</button></div>
+      <div class="mr"><span>Correct</span><div class="t"><i id="mc" class="bc"></i></div><b id="mcn"></b></div>
+      <div class="mr"><span>Partly correct</span><div class="t"><i id="mp" class="bp"></i></div><b id="mpn"></b></div>
+      <div class="mr"><span>Wrong</span><div class="t"><i id="mw" class="bw"></i></div><b id="mwn"></b></div>
+      <p class="verdict" id="mv" aria-live="polite"></p>
+      <p class="fine">100 answers sampled for each method, judged by Claude. 590 drugs, 137 tests.</p>
+    </div>
+  </div>
 </div></section>
 
 <section class="band" id="more"><div class="w">
   <div class="tiles">
-    <article class="tile reveal"><div class="k"><b>Analytics app</b>Higher education</div><h3>Emeritus College member analytics</h3><p>570 records unified into one source of truth, with a privacy-by-design app that stores no PII. Built on private data, so there is a public synthetic version of the methods.</p><div class="m"><b>$31,360 / yr</b><span>policy recommendation found</span></div><div class="lk"><a href="https://emeritus-membership-analytics.streamlit.app" target="_blank" rel="noopener">Synthetic demo ↗</a></div></article>
     <article class="tile reveal"><div class="k"><b>Data engineering</b>Finance</div><h3>Financial data ETL &amp; governance</h3><a class="shot" href="https://github.com/shravanii15/financial-data-etl-pipeline" target="_blank" rel="noopener"><img src="assets/financial-etl-report.webp" width="1100" height="630" loading="lazy" alt="Run report from the financial data pipeline: 11 of 13 validation checks passed, 31 anomalies flagged, 3 warehouse tables"></a><p>A governed DuckDB warehouse built from 3 public sources. Thirteen data-contract checks per run caught 40 of 503 S&amp;P 500 tickers missing from one source.</p><div class="m"><b>13 checks / run</b><span>22 VIX spikes, 9 valuation outliers flagged</span></div><div class="lk"><a href="https://github.com/shravanii15/financial-data-etl-pipeline" target="_blank" rel="noopener">GitHub ↗</a></div></article>
     <article class="tile reveal"><div class="k"><b>BI reporting</b>Retail</div><h3>AdventureWorks retail report</h3><a class="shot" href="https://github.com/shravanii15/Adventureworks-powerbi-dashboard" target="_blank" rel="noopener"><img src="assets/adventureworks-dashboard.webp" width="1102" height="631" loading="lazy" alt="Executive dashboard page of the AdventureWorks Power BI report: KPI cards, revenue trend and top products"></a><p>A star-schema Power BI report with DAX measures, a what-if price slider and a metric selector, across eight pages.</p><div class="m"><b>$24.9M</b><span>revenue analyzed, 25.2K orders</span></div><div class="lk"><a href="https://github.com/shravanii15/Adventureworks-powerbi-dashboard" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-  </div>
-  <div class="tiles t2">
-    <article class="tile reveal"><div class="k"><b>AI app</b>Nutrition · Live</div><h3>Biteproof: a calorie tracker you can check</h3><div class="px dk" id="proofx"><div class="pxh"><b>Try the proof</b><span>Beef patty, USDA #174032</span></div><label class="pxr" for="grams">Portion <output id="gOut">150 g</output></label><input id="grams" type="range" min="50" max="300" step="10" value="150" aria-label="Portion in grams"><div class="pxl"><span>Calories</span><span>250 × <i id="g1">150</i> / 100 = <b id="oC">375 kcal</b></span></div><div class="pxl"><span>Protein</span><span>25.9 × <i id="g2">150</i> / 100 = <b id="oP">38.9 g</b></span></div><div class="pxl"><span>Fat</span><span>15.4 × <i id="g3">150</i> / 100 = <b id="oF">23.1 g</b></span></div></div><p>The model reads a food photo and estimates ingredients and weights. Every calorie comes from USDA data, and each one has a proof view showing the source and the arithmetic. Tested against 40 weighed meals.</p><div class="m"><b>32.7% error</b><span>vs 63.0% for always guessing the average dish</span></div><div class="lk"><a href="https://biteproof.onrender.com" target="_blank" rel="noopener">Live app ↗</a><a href="https://github.com/shravanii15/Biteproof" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-    <article class="tile reveal"><div class="k"><b>In progress</b>Healthcare information</div><h3>Label Check: a drug-label assistant</h3><p>A plain-word site over 590 FDA drug labels that shows sentences copied from the label with their source, and refuses when the label does not support an answer. Still being built. Answers are judged by Claude only, with no human reviewer yet.</p><div class="px" aria-label="Outcome of 800 AI-written answers"><div class="pxh"><b>What happened to 800 AI answers</b></div><div class="stack"><i style="width:72.9%" class="s1"></i><i style="width:5.1%" class="s2"></i><i style="width:22%" class="s3"></i></div><div class="pxl"><span><em class="dt s1"></em>Shown as answers</span><b>583</b></div><div class="pxl"><span><em class="dt s2"></em>Held back</span><b>41</b></div><div class="pxl"><span><em class="dt s3"></em>Not stated on the label</span><b>176</b></div><p class="fine">Of 100 sampled answers, 57 were correct, 33 partly, 10 wrong, judged by Claude.</p></div><div class="m"><b>590 labels, 137 tests</b><span>not medical advice</span></div><div class="lk"><a href="https://shravanii15.github.io/drug-label-assistant/" target="_blank" rel="noopener">Live site ↗</a><a href="https://github.com/shravanii15/drug-label-assistant" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+    <article class="tile reveal"><div class="k"><b>Analytics app</b>Higher education</div><h3>Emeritus College member analytics</h3><p>570 records unified into one source of truth, with a privacy-by-design app that stores no PII. Built on private data, so there is a public synthetic version of the methods.</p><div class="m"><b>$31,360 / yr</b><span>policy recommendation found</span></div><div class="lk"><a href="https://emeritus-membership-analytics.streamlit.app" target="_blank" rel="noopener">Synthetic demo ↗</a></div></article>
   </div>
 </div></section>
 
@@ -184,7 +220,12 @@
       c.classList.toggle("warn",!ok||stale);document.getElementById("lvText").textContent="Live: AlignED tests "+(t.conclusion==="success"?"passing":(t.conclusion||"running"))+", daily data job ran "+ago(p.updated_at);c.hidden=false}).catch(function(){})})();
   // biteproof proof calculator
   (function(){var r=document.getElementById("grams");function u(){var g=+r.value;document.getElementById("gOut").textContent=g+" g";["g1","g2","g3"].forEach(function(i){document.getElementById(i).textContent=g});
-    document.getElementById("oC").textContent=Math.round(250*g/100)+" kcal";document.getElementById("oP").textContent=(25.9*g/100).toFixed(1)+" g";document.getElementById("oF").textContent=(15.4*g/100).toFixed(1)+" g"}r.addEventListener("input",u);u()})();
+    document.getElementById("oC").textContent=Math.round(250*g/100);document.getElementById("oP").textContent=(25.9*g/100).toFixed(1)+" g";document.getElementById("oF").textContent=(15.4*g/100).toFixed(1)+" g"}r.addEventListener("input",u);u()})();
+  // label check: which method to trust
+  (function(){var M={copy:{c:86,p:14,w:0,t:"Copied label sentences: nothing wrong or misleading in the 100 sampled."},ai:{c:57,p:33,w:10,t:"AI-written answers: about half correct, 10 wrong. One AI card was removed from the site."}};
+    function m(k){var d=M[k];[["c",d.c],["p",d.p],["w",d.w]].forEach(function(x){document.getElementById("m"+x[0]).style.width=x[1]+"%";document.getElementById("m"+x[0]+"n").textContent=x[1]});
+      document.getElementById("mv").textContent=d.t;document.querySelectorAll(".seg2 button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.m===k)})}
+    document.querySelectorAll(".seg2 button").forEach(function(b){b.onclick=function(){m(b.dataset.m)}});setTimeout(function(){m("copy")},200)})();
   // flip chart
   var D={dev:{k:.364,l:.426,t:"On the 104 items I built with, the LLM led. Its cutoff was tuned on these same items, so this result is optimistic."},held:{k:.311,l:.198,t:"On 50 fresh items, labeled before either method ran, the keyword baseline won. That is the number I trust."}};
   function set(s){var d=D[s];[["K",d.k,d.k>d.l],["L",d.l,d.l>d.k]].forEach(function(a){var f=document.getElementById("f"+a[0]);f.style.width=(a[1]/.5*100)+"%";f.textContent=a[1].toFixed(3);document.getElementById("b"+a[0]).classList.toggle("win",a[2])});
