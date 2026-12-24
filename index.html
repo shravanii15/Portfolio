@@ -69,8 +69,10 @@
 
 <section class="dark" id="projects"><div class="w">
   <h2 class="head center reveal">Featured Projects</h2>
-  <p class="sub center reveal">A closer look at selected work.</p>
-  <div class="pj reveal">
+  <p class="sub center reveal">Pick one. Each has something you can touch.</p>
+  <div class="tabs reveal"><div class="tabbar" role="tablist" aria-label="Projects"><button type="button" role="tab" id="t-bite" aria-controls="p-bite" aria-selected="true" tabindex="0">Biteproof</button><button type="button" role="tab" id="t-aligned" aria-controls="p-aligned" aria-selected="false" tabindex="-1">AlignED</button><button type="button" role="tab" id="t-label" aria-controls="p-label" aria-selected="false" tabindex="-1">Label Check</button><button type="button" role="tab" id="t-fin" aria-controls="p-fin" aria-selected="false" tabindex="-1">Finance &amp; BI</button><button type="button" role="tab" id="t-em" aria-controls="p-em" aria-selected="false" tabindex="-1">Emeritus</button></div></div>
+  <div class="panel" role="tabpanel" id="p-bite" aria-labelledby="t-bite">
+  <div class="pj">
     <div>
       <span class="kind">Biteproof <em>Live · Python · FastAPI · DuckDB · dbt</em></span>
       <h3>A calorie tracker you can check</h3>
@@ -93,7 +95,9 @@
       <p class="fine">Wrong guess? Drag it. The model never supplies calories, so the sum follows.</p>
     </div>
   </div>
-  <div class="feat reveal">
+  </div>
+  <div class="panel" role="tabpanel" id="p-aligned" aria-labelledby="t-aligned" hidden>
+  <div class="feat">
     <span class="kind">AlignED <em>Python · SQL · LLMs</em></span>
     <h3>Curriculum-to-Market Gap Engine</h3>
     <p class="d">Do graduate computing programs teach what employers ask for? I matched 1,378 courses from 13 programs against 1,660 job postings, tested 170 skill gaps, and reported how far the measurement can be trusted.</p>
@@ -111,7 +115,9 @@
     <div class="pills"><span>Python</span><span>SQL</span><span>FastAPI</span><span>Prefect</span><span>Docker</span><span>GitHub Actions</span><span>Streamlit</span></div>
     <div class="links"><a class="btn o" href="https://aligned-shravanikulkarni.streamlit.app" target="_blank" rel="noopener">Live app</a><a class="btn o" href="https://github.com/shravanii15/AlignED" target="_blank" rel="noopener">GitHub</a><a class="btn o" href="https://github.com/shravanii15/AlignED/blob/main/docs/EVALUATION.md" target="_blank" rel="noopener">Evaluation</a><a class="btn o" href="notes/keyword-baseline-vs-llm.html">Read the note</a></div>
   </div>
-  <div class="pj reveal" style="margin-top:70px">
+  </div>
+  <div class="panel" role="tabpanel" id="p-label" aria-labelledby="t-label" hidden>
+  <div class="pj">
     <div>
       <span class="kind">Label Check <em>In progress · Python · DuckDB · dbt</em></span>
       <h3>A drug-label assistant that knows when to refuse</h3>
@@ -128,13 +134,27 @@
       <p class="fine">100 answers sampled for each method, judged by Claude. 590 drugs, 137 tests.</p>
     </div>
   </div>
-</div></section>
-
-<section class="band" id="more"><div class="w">
-  <div class="tiles">
-    <article class="tile reveal"><div class="k"><b>Data engineering</b>Finance</div><h3>Financial data ETL &amp; governance</h3><a class="shot" href="https://github.com/shravanii15/financial-data-etl-pipeline" target="_blank" rel="noopener"><img src="assets/financial-etl-report.webp" width="1100" height="630" loading="lazy" alt="Run report from the financial data pipeline: 11 of 13 validation checks passed, 31 anomalies flagged, 3 warehouse tables"></a><p>A governed DuckDB warehouse built from 3 public sources. Thirteen data-contract checks per run caught 40 of 503 S&amp;P 500 tickers missing from one source.</p><div class="m"><b>13 checks / run</b><span>22 VIX spikes, 9 valuation outliers flagged</span></div><div class="lk"><a href="https://github.com/shravanii15/financial-data-etl-pipeline" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-    <article class="tile reveal"><div class="k"><b>BI reporting</b>Retail</div><h3>AdventureWorks retail report</h3><a class="shot" href="https://github.com/shravanii15/Adventureworks-powerbi-dashboard" target="_blank" rel="noopener"><img src="assets/adventureworks-dashboard.webp" width="1102" height="631" loading="lazy" alt="Executive dashboard page of the AdventureWorks Power BI report: KPI cards, revenue trend and top products"></a><p>A star-schema Power BI report with DAX measures, a what-if price slider and a metric selector, across eight pages.</p><div class="m"><b>$24.9M</b><span>revenue analyzed, 25.2K orders</span></div><div class="lk"><a href="https://github.com/shravanii15/Adventureworks-powerbi-dashboard" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-    <article class="tile reveal"><div class="k"><b>Analytics app</b>Higher education</div><h3>Emeritus College member analytics</h3><p>570 records unified into one source of truth, with a privacy-by-design app that stores no PII. Built on private data, so there is a public synthetic version of the methods.</p><div class="m"><b>$31,360 / yr</b><span>policy recommendation found</span></div><div class="lk"><a href="https://emeritus-membership-analytics.streamlit.app" target="_blank" rel="noopener">Synthetic demo ↗</a></div></article>
+  </div>
+  <div class="panel" role="tabpanel" id="p-fin" aria-labelledby="t-fin" hidden>
+  <div class="duo">
+    <article class="mc"><a class="shot" href="https://github.com/shravanii15/financial-data-etl-pipeline" target="_blank" rel="noopener"><img src="assets/financial-etl-report.webp" width="1100" height="630" loading="lazy" alt="Run report from the financial data pipeline: 11 of 13 validation checks passed, 31 anomalies flagged, 3 warehouse tables"></a><div class="kk"><b>Data engineering</b> Finance</div><h3>Financial data ETL &amp; governance</h3><p>A governed DuckDB warehouse built from 3 public sources. Thirteen data-contract checks per run caught 40 of 503 S&amp;P 500 tickers missing from one source.</p><div class="mm"><b>13 checks / run</b><span>22 VIX spikes, 9 valuation outliers flagged</span></div><div class="lk"><a href="https://github.com/shravanii15/financial-data-etl-pipeline" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+    <article class="mc"><a class="shot" href="https://github.com/shravanii15/Adventureworks-powerbi-dashboard" target="_blank" rel="noopener"><img src="assets/adventureworks-dashboard.webp" width="1102" height="631" loading="lazy" alt="Executive dashboard page of the AdventureWorks Power BI report: KPI cards, revenue trend and top products"></a><div class="kk"><b>BI reporting</b> Retail</div><h3>AdventureWorks retail report</h3><p>A star-schema Power BI report with DAX measures, a what-if price slider and a metric selector, across eight pages.</p><div class="mm"><b>$24.9M</b><span>revenue analyzed, 25.2K orders</span></div><div class="lk"><a href="https://github.com/shravanii15/Adventureworks-powerbi-dashboard" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+  </div>
+  </div>
+  <div class="panel" role="tabpanel" id="p-em" aria-labelledby="t-em" hidden>
+  <div class="pj">
+    <div>
+      <span class="kind">Emeritus College <em>Python · Streamlit · entity resolution</em></span>
+      <h3>One source of truth, no stored PII</h3>
+      <p>570 member records unified with two-tier entity resolution, plus a privacy-by-design analytics app. It was built on private data, so there is a public synthetic version of the methods.</p>
+      <div class="links lf"><a class="btn o" href="https://emeritus-membership-analytics.streamlit.app" target="_blank" rel="noopener">Synthetic demo</a><a class="btn o" href="#broke">See the experiment</a></div>
+    </div>
+    <div class="pjv">
+      <div class="st"><b>570</b><span>member records unified into one source of truth</span></div>
+      <div class="st"><b>$31,360 / yr</b><span>policy recommendation found</span></div>
+      <div class="st"><b>0</b><span>personal data stored by the app</span></div>
+    </div>
+  </div>
   </div>
 </div></section>
 
@@ -218,6 +238,11 @@
     Promise.all([get("actions/workflows/run_tests.yml/runs?per_page=1&branch=main"),get("actions/workflows/fetch_adzuna.yml/runs?per_page=1&branch=main")]).then(function(a){
       var t=a[0].workflow_runs[0],p=a[1].workflow_runs[0];if(!t||!p)throw 0;var ok=t.conclusion==="success"&&p.conclusion==="success",stale=(Date.now()-new Date(p.updated_at))>3*864e5,c=document.getElementById("livechip");
       c.classList.toggle("warn",!ok||stale);document.getElementById("lvText").textContent="Live: AlignED tests "+(t.conclusion==="success"?"passing":(t.conclusion||"running"))+", daily data job ran "+ago(p.updated_at);c.hidden=false}).catch(function(){})})();
+  // project tabs
+  (function(){var tb=[].slice.call(document.querySelectorAll('[role=tab]')),pn=tb.map(function(t){return document.getElementById(t.getAttribute("aria-controls"))});
+    function sel(i,f){tb.forEach(function(t,j){var on=j===i;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;pn[j].hidden=!on});if(f)tb[i].focus()}
+    tb.forEach(function(t,i){t.addEventListener("click",function(){sel(i)});t.addEventListener("keydown",function(e){var n=e.key==="ArrowRight"?(i+1)%tb.length:e.key==="ArrowLeft"?(i+tb.length-1)%tb.length:-1;if(n>=0){e.preventDefault();sel(n,true)}})});
+    var h=location.hash.replace("#p-","");tb.forEach(function(t,i){if(t.id==="t-"+h)sel(i)})})();
   // biteproof proof calculator
   (function(){var r=document.getElementById("grams");function u(){var g=+r.value;document.getElementById("gOut").textContent=g+" g";["g1","g2","g3"].forEach(function(i){document.getElementById(i).textContent=g});
     document.getElementById("oC").textContent=Math.round(250*g/100);document.getElementById("oP").textContent=(25.9*g/100).toFixed(1)+" g";document.getElementById("oF").textContent=(15.4*g/100).toFixed(1)+" g"}r.addEventListener("input",u);u()})();
